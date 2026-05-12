@@ -34,7 +34,6 @@ export function SearchBar({
         placeholder={placeholder}
         placeholderTextColor={colors.placeholder}
         returnKeyType="search"
-        clearButtonMode="while-editing"
         autoCorrect={false}
         autoCapitalize="none"
         accessibilityLabel="Search notes"

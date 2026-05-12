@@ -1,3 +1,6 @@
+import type { Note } from "@/data/notes";
+import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
+import { useTheme } from "@/theme/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useCallback, useMemo, useState } from "react";
 import {
@@ -9,9 +12,6 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { Note } from "@/data/notes";
-import { useResponsiveLayout } from "@/hooks/useResponsiveLayout";
-import { useTheme } from "@/theme/ThemeContext";
 import { EmptyState } from "./EmptyState";
 import { NoteCard } from "./NoteCard";
 import { SearchBar } from "./SearchBar";
@@ -24,7 +24,12 @@ type NotesListViewProps = {
   onDeleteNote: (id: string) => void;
 };
 
-export function NotesListView({ notes, onPressNote, onNewNote, onDeleteNote }: NotesListViewProps) {
+export function NotesListView({
+  notes,
+  onPressNote,
+  onNewNote,
+  onDeleteNote,
+}: NotesListViewProps) {
   const { colors } = useTheme();
   const { spacing, columns, cardMaxWidth } = useResponsiveLayout();
 
@@ -48,10 +53,10 @@ export function NotesListView({ notes, onPressNote, onNewNote, onDeleteNote }: N
             style: "destructive",
             onPress: () => onDeleteNote(id),
           },
-        ]
+        ],
       );
     },
-    [onDeleteNote]
+    [onDeleteNote],
   );
 
   const renderItem = useCallback(
@@ -64,17 +69,19 @@ export function NotesListView({ notes, onPressNote, onNewNote, onDeleteNote }: N
         />
       </View>
     ),
-    [cardMaxWidth, spacing, onPressNote, handleDelete]
+    [cardMaxWidth, spacing, onPressNote, handleDelete],
   );
 
   const keyExtractor = useCallback((item: Note) => item.id, []);
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: colors.background }]}
+    >
       {/* Header */}
       <View style={[styles.header, { paddingHorizontal: spacing }]}>
         <View style={styles.headerLeft}>
-          <Text style={[styles.appTitle, { color: colors.text }]}>Notes</Text>
+          <Text style={[styles.appTitle, { color: colors.text }]}>Slate</Text>
           <Text style={[styles.noteCount, { color: colors.textMuted }]}>
             {notes.length} {notes.length === 1 ? "note" : "notes"}
           </Text>
