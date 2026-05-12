@@ -2,6 +2,13 @@
 
 A clean, minimal, fully-typed React Native notes application built with **Expo** and **TypeScript**. The app is branded **Slate** and lets users create, edit, search, and delete notes — all with full light/dark theme support and a responsive layout that adapts between phones and tablets.
 
+##Demo
+
+
+https://github.com/user-attachments/assets/23e82dbb-1ed8-49b7-baaf-f4d1d0996995
+
+
+
 ---
 
 ## Table of Contents
